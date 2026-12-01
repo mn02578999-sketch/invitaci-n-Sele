@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Invitación digital interactiva para los XV de Selena - 09 de enero de 2027 - Cámara de Comercio.">
+  <meta name="keywords" content="XV de Selena, invitación digital, 09 de enero de 2027, Cámara de Comercio">
+  <meta name="author" content="Los XV de Selena">
+  <meta name="theme-color" content="#080914">
+
+  <title>Los XV de Selena | 09 · 01 · 27</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400&family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --color-noche: #080914;
+      --color-azul-profundo: #0c1226;
+      --color-azul-noche: #111b32;
+      --color-superficie: rgba(8, 9, 20, 0.62);
+      --color-superficie-clara: rgba(255, 255, 255, 0.035);
+      --texto-principal: #f5f1ec;
+      --texto-marfil: #f5eee7;
+      --texto-plata: #dce4f1;
+      --texto-gris-azulado: #aebdd5;
+      --texto-suave: #c3cada;
+      --borde-tenue: rgba(210, 220, 240, 0.14);
+      --borde-medio: rgba(210, 220, 240, 0.35);
+      --borde-fuerte: rgba(210, 220, 240, 0.65);
+      --fuente-titulo: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+      --fuente-texto: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      --transicion-base: all 0.28s ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--color-noche);
+    }
+
+    body {
+      background-color: var(--color-noche);
+      color: var(--texto-principal);
+      font-family: var(--fuente-texto);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font-family: var(--fuente-texto);
+    }
+
+    .btn-musica-flotante {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 950;
+      padding: 9px 18px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 1.6px;
+      background-color: rgba(17, 27, 50, 0.9);
+      color: var(--texto-principal);
+      border: 1px solid var(--borde-medio);
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+      transition: var(--transicion-base);
+    }
+
+    .btn-musica-flotante:hover {
+      background-color: var(--texto-plata);
+      color: var(--color-noche);
+      border-color: var(--texto-plata);
+      transform: translateY(-1px);
+    }
+
+    .btn-musica-flotante:active {
+      transform: translateY(0);
+    }
+
+    .portada {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #162242 0%, var(--color-noche) 75%);
+    }
+
+    .foto-fondo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      z-index: 0;
+    }
+
+    .filtro {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        to bottom,
+        rgba(8, 12, 30, 0.24) 0%,
+        rgba(8, 12, 30, 0.52) 55%,
+        rgba(8, 12, 30, 0.94) 100%
+      );
+    }
+
+    .contenido {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1120px;
+      padding: 32px 16px;
+    }
+
+    .subtitulo {
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--texto-plata);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: var(--fuente-titulo);
+      font-size: clamp(64px, 13vw, 150px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -5px;
+      color: var(--texto-marfil);
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .fecha {
+      font-size: 1.1875rem;
+      font-weight: 600;
+      letter-spacing: 5px;
+      color: var(--texto-principal);
+      margin-top: 34px;
+    }
+
+    .comenzar {
+      display: inline-block;
+      margin-top: 14px;
+      color: #dedce0;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      animation: flotar 2.2s ease-in-out infinite;
+    }
+
+    @keyframes flotar {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(7px);
+      }
+    }
+
+    .presentacion {
+      min-height: 75vh;
+      background-color: var(--color-noche);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 72px 24px;
+    }
+
+    .presentacion h2 {
+      font-family: var(--fuente-titulo);
+      font-size: clamp(36px, 5vw, 46px);
+      font-weight: 400;
+      color: #dce2ef;
+      margin-bottom: 6px;
+    }
+
+    .presentacion p {
+      margin-top: 18px;
+      font-size: 0.8125rem;
+      letter-spacing: 2px;
+      line-height: 2;
+      color: var(--texto-principal);
+    }
+
+    .cuenta-regresiva {
+      margin-top: 48px;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .cuenta-regresiva > p {
+      font-size: 0.6875rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #c4cede;
+      margin-bottom: 26px;
+    }
+
+    .numeros {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+
+    .numeros div {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 64px;
+    }
+
+    .numeros span {
+      font-family: var(--fuente-titulo);
+      font-size: clamp(34px, 5vw, 42px);
+      line-height: 1.15;
+      color: #e0e5ef;
+    }
+
+    .numeros small {
+      margin-top: 4px;
+      font-size: 0.5625rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #aab8ce;
+    }
+
+    .celebracion {
+      position: relative;
+      overflow: hidden;
+      min-height: 78vh;
+      padding: 96px 20px;
+      background-color: var(--color-noche);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fondo-seccion-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+    }
+
+    .filtro-seccion-oscuro {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(8, 9, 20, 0.86) 0%,
+        rgba(8, 9, 20, 0.46) 50%,
+        rgba(8, 9, 20, 0.90) 100%
+      );
+    }
+
+    .filtro-dresscode {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(8, 9, 20, 0.82) 0%,
+        rgba(8, 9, 20, 0.54) 50%,
+        rgba(8, 9, 20, 0.86) 100%
+      );
+    }
+
+    .filtro-tocadisco {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(8, 9, 20, 0.88) 0%,
+        rgba(8, 9, 20, 0.64) 50%,
+        rgba(8, 9, 20, 0.90) 100%
+      );
+    }
+
+    .contenido-sobre-fondo {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .etiqueta {
+      font-size: 0.625rem;
+      letter-spacing: 4px;
+      color: var(--texto-gris-azulado);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .celebracion h2,
+    .seccion-invitacion h2 {
+      font-family: var(--fuente-titulo);
+      font-size: clamp(35px, 5vw, 44px);
+      font-weight: 400;
+      color: #f1edf0;
+      margin-bottom: 26px;
+    }
+
+    .tarjeta-evento {
+      width: 100%;
+      max-width: 440px;
+      padding: 36px 24px;
+      border: 1px solid rgba(210, 220, 240, 0.42);
+      background-color: var(--color-superficie);
+      backdrop-filter: blur(5px);
+    }
+
+    .dato-evento {
+      margin-bottom: 28px;
+    }
+
+    .dato-evento:last-child {
+      margin-bottom: 0;
+    }
+
+    .dato-evento h3 {
+      font-family: var(--fuente-titulo);
+      font-size: 1.5625rem;
+      font-weight: 400;
+      color: var(--texto-plata);
+      margin-bottom: 8px;
+    }
+
+    .dato-evento p {
+      font-size: 0.6875rem;
+      letter-spacing: 2px;
+      line-height: 2;
+      color: var(--texto-suave);
+    }
+
+    .seccion-invitacion {
+      position: relative;
+      overflow: hidden;
+      padding: 82px 20px;
+      background-color: var(--color-noche);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-top: 1px solid rgba(210, 220, 240, 0.12);
+    }
+
+    .seccion-invitacion.con-fondo {
+      min-height: 64vh;
+      padding: 98px 20px;
+    }
+
+    .seccion-invitacion.alterna {
+      background: linear-gradient(
+        180deg,
+        var(--color-noche) 0%,
+        var(--color-azul-noche) 50%,
+        var(--color-noche) 100%
+      );
+    }
+
+    .descripcion-seccion {
+      max-width: 480px;
+      font-size: 0.75rem;
+      letter-spacing: 1.8px;
+      line-height: 2;
+      color: var(--texto-plata);
+      margin-bottom: 24px;
+    }
+
+    .destacado-dresscode {
+      font-family: var(--fuente-titulo);
+      font-size: clamp(26px, 4vw, 34px);
+      letter-spacing: 3px;
+      color: var(--texto-marfil);
+      margin-top: 6px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+    }
+
+    .usuario-ig {
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      color: var(--texto-plata);
+      margin-bottom: 20px;
+    }
+
+    .btn-invitacion {
+      display: inline-block;
+      padding: 12px 26px;
+      border: 1px solid var(--borde-fuerte);
+      background-color: rgba(8, 9, 20, 0.48);
+      color: var(--texto-principal);
+      text-decoration: none;
+      font-family: var(--fuente-texto);
+      font-size: 0.6875rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transicion-base);
+    }
+
+    .btn-invitacion:hover {
+      background-color: var(--texto-plata);
+      color: var(--color-noche);
+    }
+
+    .galeria-seccion {
+      padding: 52px 20px;
+      background-color: var(--color-noche);
+    }
+
+    .galeria-grid {
+      max-width: 920px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .galeria-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .foto-galeria {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid rgba(210, 220, 240, 0.22);
+      background-color: var(--color-azul-profundo);
+      cursor: pointer;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .foto-galeria:hover {
+      transform: scale(1.02);
+      border-color: var(--borde-fuerte);
+    }
+
+    .datos-bancarios {
+      width: 100%;
+      max-width: 440px;
+      padding: 28px 22px;
+      border: 1px solid var(--borde-medio);
+      background-color: var(--color-superficie-clara);
+      margin-top: 8px;
+    }
+
+    .datos-bancarios p {
+      font-size: 0.6875rem;
+      letter-spacing: 1.8px;
+      line-height: 1.9;
+      color: var(--texto-plata);
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .botones-copiar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .cierre-invitacion {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 64px 20px;
+      border-top: 1px solid var(--borde-tenue);
+      background: radial-gradient(circle at center, #14203e 0%, var(--color-noche) 80%);
+    }
+
+    .luna-cierre {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+    }
+
+    .filtro-luna {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(
+        circle at center,
+        rgba(8, 9, 20, 0.25) 0%,
+        rgba(8, 9, 20, 0.74) 100%
+      );
+    }
+
+    .contenido-cierre {
+      position: relative;
+      z-index: 2;
+    }
+
+    .contenido-cierre h2 {
+      font-family: var(--fuente-titulo);
+      font-size: clamp(42px, 8vw, 72px);
+      font-weight: 400;
+      color: var(--texto-marfil);
+      margin-bottom: 10px;
+    }
+
+    .contenido-cierre p {
+      font-size: 0.8125rem;
+      letter-spacing: 5px;
+      color: var(--texto-plata);
+    }
+
+    .modal-foto {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      inset: 0;
+      background-color: rgba(5, 7, 16, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-foto img {
+      max-width: 92vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border: 1px solid var(--borde-medio);
+    }
+
+    .cerrar-modal {
+      position: absolute;
+      top: 18px;
+      right: 26px;
+      font-size: 2.125rem;
+      color: var(--texto-principal);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    @media (max-width: 600px) {
+      .portada {
+        background-position: center;
+      }
+
+      h1 {
+        font-size: 16vw;
+        letter-spacing: -3px;
+      }
+
+      .fecha {
+        font-size: 1rem;
+        letter-spacing: 4px;
+      }
+
+      .numeros {
+        gap: 14px;
+      }
+
+      .celebracion h2,
+      .seccion-invitacion h2 {
+        font-size: 35px;
+      }
+    }
+
+    .portada .contenido .subtitulo,
+    .portada .contenido .fecha,
+    .portada .contenido .comenzar {
+      user-select: none;
+    }
+
+    .presentacion .cuenta-regresiva .numeros div span,
+    .presentacion .cuenta-regresiva .numeros div small {
+      user-select: none;
+    }
+
+    .celebracion .tarjeta-evento .dato-evento,
+    .celebracion .tarjeta-evento .dato-evento h3,
+    .celebracion .tarjeta-evento .dato-evento p {
+      transition: var(--transicion-base);
+    }
+
+    .seccion-invitacion .descripcion-seccion strong {
+      color: var(--texto-marfil);
+      font-weight: 600;
+    }
+
+    .seccion-invitacion .btn-invitacion:focus-visible,
+    .btn-musica-flotante:focus-visible,
+    .foto-galeria:focus-visible {
+      outline: 2px solid var(--texto-plata);
+      outline-offset: 3px;
+    }
+
+    .galeria-seccion .galeria-grid .foto-galeria {
+      background-color: var(--color-azul-profundo);
+    }
+
+    .datos-bancarios p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .cierre-invitacion .contenido-cierre h2,
+    .cierre-invitacion .contenido-cierre p {
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-foto .cerrar-modal:hover {
+      color: var(--texto-plata);
+    }
+
+    .modal-foto .cerrar-modal {
+      transition: color 0.2s ease;
+    }
+
+    .seccion-invitacion.con-fondo .contenido-sobre-fondo {
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    .celebracion .contenido-sobre-fondo {
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    .tarjeta-evento .dato-evento + .dato-evento {
+      padding-top: 4px;
+    }
+
+    .galeria-grid img:nth-child(odd) {
+      border-color: rgba(210, 220, 240, 0.24);
+    }
+
+    .galeria-grid img:nth-child(even) {
+      border-color: rgba(210, 220, 240, 0.20);
+    }
+
+    .btn-invitacion:active {
+      transform: scale(0.99);
+    }
+
+    .btn-musica-flotante {
+      user-select: none;
+    }
+
+    .foto-galeria {
+      user-select: none;
+    }
+
+    .modal-foto img {
+      user-select: none;
+    }
+
+    .cerrar-modal {
+      user-select: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .comenzar {
+        animation: none;
+      }
+
+      .foto-galeria,
+      .btn-invitacion,
+      .btn-musica-flotante {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <audio id="musica-fondo" loop preload="metadata">
+    <source src="./nra-lab-travel-lost-in-the-landscape-261488.mp3" type="audio/mpeg">
+  </audio>
+
+  <button
+    type="button"
+    id="btn-musica"
+    class="btn-musica-flotante"
+    onclick="alternarMusica()"
+    aria-label="Reproducir o pausar música de fondo"
+  >
+    ▶ Música
+  </button>
+
+  <section class="portada" id="inicio">
+    <img
+      class="foto-fondo"
+      src="./selena.jpeg.jpeg"
+      alt="Fotografía de Selena"
+    >
+
+    <div class="filtro" aria-hidden="true"></div>
+
+    <div class="contenido">
+      <p class="subtitulo">MIS XV</p>
+
+      <h1>SELENA</h1>
+
+      <p class="fecha">09 · 01 · 27</p>
+
+      <a href="#presentacion" class="comenzar">
+        DESLIZÁ PARA COMENZAR
+      </a>
+    </div>
+  </section>
+
+  <section class="presentacion" id="presentacion">
+    <h2>Una noche especial</h2>
+
+    <p>
+      09 DE ENERO DE 2027<br>
+      21:00 HORAS
+    </p>
+
+    <p>
+      ¡Te espero para compartir<br>
+      una noche inolvidable!
+    </p>
+
+    <div class="cuenta-regresiva">
+      <p>FALTA MUY POCO PARA MI GRAN NOCHE</p>
+
+      <div class="numeros" id="contenedor-cuenta">
+        <div>
+          <span id="dias">00</span>
+          <small>DÍAS</small>
+        </div>
+
+        <div>
+          <span id="horas">00</span>
+          <small>HORAS</small>
+        </div>
+
+        <div>
+          <span id="minutos">00</span>
+          <small>MINUTOS</small>
+        </div>
+
+        <div>
+          <span id="segundos">00</span>
+          <small>SEGUNDOS</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="celebracion" id="celebracion">
+    <img
+      src="./WhatsApp Image 2026-11-30 at 4.25.35 PM.jpeg"
+      alt="Cielo estrellado"
+      class="fondo-seccion-img"
+    >
+    <div class="filtro-seccion-oscuro" aria-hidden="true"></div>
+
+    <div class="contenido-sobre-fondo">
+      <p class="etiqueta">UNA FECHA PARA RECORDAR</p>
+
+      <h2>La celebración</h2>
+
+      <div class="tarjeta-evento">
+        <div class="dato-evento">
+          <h3>¿Cuándo?</h3>
+          <p>
+            SÁBADO 09 DE ENERO DE 2027<br>
+            21:00 HORAS
+          </p>
+        </div>
+
+        <div class="dato-evento">
+          <h3>¿Dónde?</h3>
+          <p>
+            LUGAR DE CELEBRACIÓN<br>
+            Cámara de Comercio
+          </p>
+        </div>
+
+        <div class="dato-evento">
+          <h3>Una noche mágica</h3>
+          <p>
+            Espero compartir este momento<br>
+            tan especial con vos.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="galeria-seccion" aria-label="Galería de fotos 1">
+    <div class="galeria-grid">
+      <img
+        src="./WhatsApp Image 2026-11-27 at 9.36.27 PM.jpeg"
+        alt="Foto 1 de Selena"
+        class="foto-galeria"
+        onclick="abrirModal(this.src)"
+      >
+      <img
+        src="./WhatsApp Image 2026-11-27 at 9.36.28 PM (1).jpeg"
+        alt="Foto 2 de Selena"
+        class="foto-galeria"
+        onclick="abrirModal(this.src)"
+      >
+      <img
+        src="./WhatsApp Image 2026-11-27 at 9.36.28 PM (2).jpeg"
+        alt="Foto 3 de Selena"
+        class="foto-galeria"
+        onclick="abrirModal(this.src)"
+      >
+      <img
+        src="./WhatsApp Image 2026-11-27 at 9.36.28 PM.jpeg"
+        alt="Foto 4 de Selena"
+        class="foto-galeria"
+        onclick="abrirModal(this.src)"
+      >
+    </div>
+  </section>
+
+  <section class="seccion-invitacion alterna" id="asistencia">
+    <p class="etiqueta">ASISTENCIA</p>
+    <h2>Confirmá tu presencia</h2>
+    <p class="descripcion-seccion">
+      Quiero compartir esta noche con vos.<br>
+      Por favor confirmá antes del <strong>20 de diciembre de 2026</strong>.
+    </p>
+    <button
+      type="button"
+      class="btn-invitacion"
+      onclick="enviarWhatsApp('asistencia')"
+    >
+      Confirmar asistencia
+    </button>
+  </section>
+
+  <section class="seccion-invitacion con-fondo" id="dresscode">
+    <img
+      src="./WhatsApp Image 2026-11-30 at 4.40.22 PM.jpeg"
+      alt="Fondo de tela azul"
+      class="fondo-seccion-img"
+    >
+    <div class="filtro-dresscode" aria-hidden="true"></div>
+
+    <div class="contenido-sobre-fondo">
+      <p class="etiqueta">CÓDIGO DE VESTIMENTA</p>
+      <h2>Dress Code</h2>
+      <p class="destacado-dresscode">ELEGANTE SPORT</p>
+    </div>
+  </section>
+
+  <section class="seccion-invitacion alterna" id="instagram">
+    <p class="etiqueta">INSTAGRAM</p>
+    <h2>Compartí tus fotos y videos</h2>
+    <p class="descripcion-seccion">
+      Etiquetame o compartí los mejores momentos de la noche.
+    </p>
+    <p class="usuario-ig">@Selee.nic</p>
+    <a
+      href="https://www.instagram.com/selee_nic/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn-invitacion"
+    >
+      Ir a Instagram
+    </a>
+  </section>
+
+  <section class="seccion-invitacion con-fondo" id="canciones">
+    <img
+      src="./tocadisco.jpeg"
+      alt="Tocadisco de vinilo"
+      class="fondo-seccion-img"
+    >
+    <div class="filtro-tocadisco" aria-hidden="true"></div>
+
+    <div class="contenido-sobre-fondo">
+      <p class="etiqueta">CANCIONES</p>
+      <h2>Sugerir canciones</h2>
+      <p class="descripcion-seccion">
+        Ayudame a armar la playlist con los temas que no pueden faltar en la pista.
+      </p>
+      <button
+        type="button"
+        class="btn-invitacion"
+        onclick="enviarWhatsApp('canciones')"
+      >
+        Sugerir una canción
+      </button>
+    </div>
+  </section>
+
+  <section class="galeria-seccion" aria-label="Galería de fotos 2">
+    <div class="galeria-grid">
+      <img
+        src="./WhatsApp Image 2026-11-27 at 9.36.29 PM (1).jpeg"
+        alt="Foto 5 de Selena"
+        class="foto-galeria"
+        onclick="abrirModal(this.src)"
+      >
+      <img
+        src="./WhatsApp Image 2026-11-27 at 9.36.29 PM.jpeg"
+        alt="Foto 6 de Selena"
+        class="foto-galeria"
+        onclick="abrirModal(this.src)"
+      >
+      <img
+        src="./WhatsApp Image 2026-11-28 at 7.45.29 PM.jpeg"
+        alt="Foto 7 de Selena"
+        class="foto-galeria"
+        onclick="abrirModal(this.src)"
+      >
+      <img
+        src="./WhatsApp Image 2026-11-28 at 7.45.30 PM.jpeg"
+        alt="Foto 8 de Selena"
+        class="foto-galeria"
+        onclick="abrirModal(this.src)"
+      >
+    </div>
+  </section>
+
+  <section class="seccion-invitacion alterna" id="regalos">
+    <p class="etiqueta">REGALOS</p>
+    <h2>Regalos</h2>
+    <p class="descripcion-seccion">
+      Tu presencia es el regalo más importante.<br>
+      Si deseás hacerme un obsequio, habrá buzón en el salón o podés transferir.
+    </p>
+
+    <div class="datos-bancarios">
+      <p><strong>MERCADO PAGO</strong></p>
+      <p><strong>ALIAS:</strong> <span id="texto-alias">Selee.sarmiento</span></p>
+
+      <div class="botones-copiar">
+        <button
+          type="button"
+          class="btn-invitacion"
+          onclick="copiarDato('texto-alias', this)"
+        >
+          Copiar alias
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cierre-invitacion" id="cierre">
+    <img
+      src="./WhatsApp Image 2026-11-30 at 12.26.25 AM.jpeg"
+      alt="Luna en el cielo nocturno"
+      class="luna-cierre"
+    >
+    <div class="filtro-luna" aria-hidden="true"></div>
+    <div class="contenido-cierre">
+      <h2>SELENA</h2>
+      <p>09 · 01 · 27</p>
+    </div>
+  </footer>
+
+  <div
+    id="modal-foto"
+    class="modal-foto"
+    onclick="cerrarModal()"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Foto ampliada"
+  >
+    <span
+      class="cerrar-modal"
+      onclick="cerrarModal()"
+      aria-label="Cerrar"
+    >
+      &times;
+    </span>
+    <img id="img-ampliada" src="" alt="Foto ampliada">
+  </div>
+
+  <script>
+    const FECHA_EVENTO = "2027-01-09T21:00:00-03:00";
+    const MS_SEGUNDO = 1000;
+    const MS_MINUTO = 60 * MS_SEGUNDO;
+    const MS_HORA = 60 * MS_MINUTO;
+    const MS_DIA = 24 * MS_HORA;
+
+    const TELEFONO_WA = "5492344438686";
+    const MENSAJE_ASISTENCIA = "\u00a1Hola! Quiero confirmar mi asistencia a los XV de Selena \u2728\ud83c\udf19 \ud83e\udd0d: ";
+    const MENSAJE_CANCIONES = "\u00a1Hola! Quiero sugerir esta canci\u00f3n para los XV de Selena \ud83c\udfb6\u2728 \ud83c\udfa7\ud83e\udd0d: ";
+
+    function enviarWhatsApp(tipo) {
+      const texto = tipo === "canciones" ? MENSAJE_CANCIONES : MENSAJE_ASISTENCIA;
+      const url = "https://api.whatsapp.com/send?phone=" + TELEFONO_WA + "&text=" + encodeURIComponent(texto);
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function formatearNumero(num) {
+      return String(num).padStart(2, "0");
+    }
+
+    function actualizarCuenta() {
+      const evento = new Date(FECHA_EVENTO);
+      const ahora = new Date();
+      const diferencia = evento - ahora;
+
+      const contenedor = document.getElementById("contenedor-cuenta");
+      if (!contenedor) {
+        return;
+      }
+
+      if (diferencia <= 0) {
+        contenedor.innerHTML = '<p class="fecha">¡LLEGÓ EL GRAN DÍA!</p>';
+        return;
+      }
+
+      const dias = Math.floor(diferencia / MS_DIA);
+      const horas = Math.floor((diferencia % MS_DIA) / MS_HORA);
+      const minutos = Math.floor((diferencia % MS_HORA) / MS_MINUTO);
+      const segundos = Math.floor((diferencia % MS_MINUTO) / MS_SEGUNDO);
+
+      const elDias = document.getElementById("dias");
+      const elHoras = document.getElementById("horas");
+      const elMinutos = document.getElementById("minutos");
+      const elSegundos = document.getElementById("segundos");
+
+      if (elDias) {
+        elDias.textContent = formatearNumero(dias);
+      }
+      if (elHoras) {
+        elHoras.textContent = formatearNumero(horas);
+      }
+      if (elMinutos) {
+        elMinutos.textContent = formatearNumero(minutos);
+      }
+      if (elSegundos) {
+        elSegundos.textContent = formatearNumero(segundos);
+      }
+    }
+
+    function alternarMusica() {
+      const audio = document.getElementById("musica-fondo");
+      const boton = document.getElementById("btn-musica");
+
+      if (!audio || !boton) {
+        return;
+      }
+
+      if (audio.paused) {
+        audio
+          .play()
+          .then(function () {
+            boton.innerHTML = "❚❚ Pausa";
+          })
+          .catch(function () {
+            alert("Revisá que el archivo nra-lab-travel-lost-in-the-landscape-261488.mp3 esté en la misma carpeta que index.html.");
+          });
+      } else {
+        audio.pause();
+        boton.innerHTML = "▶ Música";
+      }
+    }
+
+    function copiarDato(idElemento, boton) {
+      const elemento = document.getElementById(idElemento);
+      if (!elemento) {
+        return;
+      }
+
+      const texto = elemento.innerText.trim();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(texto)
+          .then(function () {
+            const textoOriginal = boton.innerText;
+            boton.innerText = "¡Copiado!";
+            setTimeout(function () {
+              boton.innerText = textoOriginal;
+            }, 2000);
+          })
+          .catch(function () {
+            alert("Copialo manualmente: " + texto);
+          });
+      } else {
+        alert("Copialo manualmente: " + texto);
+      }
+    }
+
+    function abrirModal(src) {
+      const modal = document.getElementById("modal-foto");
+      const img = document.getElementById("img-ampliada");
+
+      if (!modal || !img) {
+        return;
+      }
+
+      img.src = src;
+      modal.style.display = "flex";
+    }
+
+    function cerrarModal() {
+      const modal = document.getElementById("modal-foto");
+      if (!modal) {
+        return;
+      }
+
+      modal.style.display = "none";
+    }
+
+    document.addEventListener("keydown", function (evento) {
+      if (evento.key === "Escape") {
+        cerrarModal();
+      }
+    });
+
+    actualizarCuenta();
+    setInterval(actualizarCuenta, MS_SEGUNDO);
+  </script>
+
+</body>
+</html
